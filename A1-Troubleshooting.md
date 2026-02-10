@@ -104,10 +104,10 @@ failed to authorize: failed to fetch anonymous token: unexpected status... 401 U
 
 2. **If missing, create the secret:**
    
-   On P50 (to get password):
+   On workstation (to get password):
    ```powershell
-   az acr update --name acripcplatform1487 --admin-enabled true
-   $ACR_PASSWORD = az acr credential show --name acripcplatform1487 --query "passwords[0].value" -o tsv
+   az acr update --name <your-acr-name> --admin-enabled true
+   $ACR_PASSWORD = az acr credential show --name <your-acr-name> --query "passwords[0].value" -o tsv
    Write-Host $ACR_PASSWORD  # Copy this value
    ```
    
@@ -115,8 +115,8 @@ failed to authorize: failed to fetch anonymous token: unexpected status... 401 U
    ```powershell
    kubectl create secret docker-registry acr-pull-secret `
      --namespace ipc-workloads `
-     --docker-server=acripcplatform1487.azurecr.io `
-     --docker-username=acripcplatform1487 `
+     --docker-server=<your-acr-name>.azurecr.io `
+     --docker-username=<your-acr-name> `
      --docker-password=YOUR_ACR_PASSWORD
    ```
 
@@ -275,7 +275,7 @@ failed to checkout and determine revision: unable to clone '...': invalid pkt-le
      --cluster-name "aks-edge-ipc-factory-01" `
      --resource-group "rg-ipc-platform-arc" `
      --cluster-type connectedClusters `
-     --https-user "bnplatformengineering" `
+     --https-user "<your-org>" `
      --https-key "YOUR_PAT_TOKEN"
    ```
 
@@ -294,7 +294,7 @@ failed to checkout and determine revision: unable to clone '...': invalid pkt-le
      --cluster-name "aks-edge-ipc-factory-01" `
      --resource-group "rg-ipc-platform-arc" `
      --cluster-type connectedClusters `
-     --https-user "bnplatformengineering" `
+     --https-user "<your-org>" `
      --https-key "NEW_PAT_TOKEN"
    ```
 
@@ -373,7 +373,7 @@ kubectl rollout restart deployment -n azure-arc
 
 1. **Verify device exists:**
    ```powershell
-   az iot hub device-identity show --hub-name "iothub-ipc-platform-5272" --device-id "ipc-factory-01"
+   az iot hub device-identity show --hub-name "<your-iothub-name>" --device-id "ipc-factory-01"
    ```
 
 2. **Check connection string secret:**
@@ -388,7 +388,7 @@ kubectl rollout restart deployment -n azure-arc
 
 4. **Monitor IoT Hub messages:**
    ```powershell
-   az iot hub monitor-events --hub-name "iothub-ipc-platform-5272" --device-id "ipc-factory-01"
+   az iot hub monitor-events --hub-name "<your-iothub-name>" --device-id "ipc-factory-01"
    ```
 
 ---
@@ -551,11 +551,11 @@ kubectl describe imagerepository health-monitor -n flux-system
 kubectl get secret acr-credentials -n flux-system
 
 # 4. Recreate credentials if needed
-$acrPassword = az acr credential show --name acripcplatform1487 --query "passwords[0].value" -o tsv
+$acrPassword = az acr credential show --name <your-acr-name> --query "passwords[0].value" -o tsv
 
 kubectl create secret docker-registry acr-credentials `
-  --docker-server=acripcplatform1487.azurecr.io `
-  --docker-username=acripcplatform1487 `
+  --docker-server=<your-acr-name>.azurecr.io `
+  --docker-username=<your-acr-name> `
   --docker-password=$acrPassword `
   -n flux-system --dry-run=client -o yaml | kubectl apply -f -
 

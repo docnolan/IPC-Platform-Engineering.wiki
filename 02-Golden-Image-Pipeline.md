@@ -33,7 +33,7 @@ The golden image is a pre-configured, hardened Windows 10 IoT Enterprise install
 
 | Aspect | PoC (Current) | Production (Future) |
 |--------|---------------|---------------------|
-| Build location | Local Hyper-V on P50 | Azure VM via pipeline |
+| Build location | Local Hyper-V on workstation | Azure VM via pipeline |
 | Trigger | Manual `packer build` | Git commit to `packer/` folder |
 | Output | Local VHDX file | Azure Managed Image + Compute Gallery |
 | CIS Hardening | Scripts ready, partial implementation | Full CIS Level 1 |
@@ -68,7 +68,7 @@ The golden image is a pre-configured, hardened Windows 10 IoT Enterprise install
 
 # 3. Packer Template (Hyper-V - PoC)
 
-This template builds the golden image locally using Hyper-V on the P50 development machine.
+This template builds the golden image locally using Hyper-V on the workstation development machine.
 
 **File:** `C:\Projects\IPC-Platform-Engineering\packer\ipc-golden.pkr.hcl`
 
@@ -1036,7 +1036,7 @@ $manifest = @{
         "CMMC Level 2 (Partial)"
     )
     ManagedBy = "IPC Platform Engineering"
-    SupportContact = "platform-engineering@dmc.com"
+    SupportContact = "<support-email>"
 }
 
 $manifestPath = "C:\ProgramData\IPCPlatform\Config\image-manifest.json"
@@ -1116,7 +1116,7 @@ Write-Host "Image is ready for capture." -ForegroundColor Cyan
 
 ## 7.1 Manual Build (PoC - Current)
 
-Run on **P50** from the Packer directory in the Git repository:
+Run on **workstation** from the Packer directory in the Git repository:
 
 ```powershell
 cd C:\Projects\IPC-Platform-Engineering\packer
@@ -1145,8 +1145,8 @@ packer validate windows-iot-golden.pkr.hcl
 
 # Build with variables
 packer build `
-  -var "azure_subscription_id=8ebd8d6d-5584-4d38-8b00-376d1bac50f2" `
-  -var "azure_tenant_id=d3d4e5b9-2655-4747-9fc4-044385221bcd" `
+  -var "azure_subscription_id=<your-subscription-id>" `
+  -var "azure_tenant_id=<your-tenant-id>" `
   -var "image_version=1.0.0" `
   windows-iot-golden.pkr.hcl
 ```
@@ -1233,7 +1233,7 @@ stages:
                 # In production, this would trigger an Azure Packer build
                 # For PoC, we document the process and validate syntax only
                 Write-Host "##[warning]Production build would execute here"
-                Write-Host "For PoC: Run 'packer build' manually on P50"
+                Write-Host "For PoC: Run 'packer build' manually on workstation"
 
           - task: PublishBuildArtifacts@1
             displayName: 'Publish Build Log'
@@ -1258,7 +1258,7 @@ stages:
 After Packer builds the image, create new VMs:
 
 ```powershell
-# On P50 - Create new VM from golden image
+# On workstation - Create new VM from golden image
 $VMName = "IPC-Customer-Panel-01"
 $GoldenVHDX = "E:\IPC-Build\output-ipc-golden\Virtual Hard Disks\IPC-Golden-v1.vhdx"
 $NewVHDX = "E:\Factory-VMs\Customer-VMs\$VMName.vhdx"

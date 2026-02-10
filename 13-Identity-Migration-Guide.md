@@ -26,7 +26,7 @@ This guide walks through migrating the IPC Platform from secret-based to identit
 ### Prerequisites
 
 - Arc cluster connected: `aks-edge-ipc-factory-01`
-- ACR exists: `acripcplatform1487`
+- ACR exists: `<your-acr-name>`
 - Az CLI logged in with Owner/UAA permissions
 
 ### Step 1.1: Run Setup Script
@@ -213,7 +213,7 @@ metadata:
   namespace: flux-system
 spec:
   interval: 5m
-  url: https://dev.azure.com/bnplatformengineering/IPC-Platform-Engineering/_git/IPC-Platform-Engineering
+  url: https://dev.azure.com/<your-org>/IPC-Platform-Engineering/_git/IPC-Platform-Engineering
   ref:
     branch: main
   provider: azure  # Use Azure identity

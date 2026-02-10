@@ -21,8 +21,8 @@
 | Property | Value |
 |----------|-------|
 | Subscription Name | Azure subscription 1 |
-| Subscription ID | `8ebd8d6d-5584-4d38-8b00-376d1bac50f2` |
-| Tenant ID | `d3d4e5b9-2655-4747-9fc4-044385221bcd` |
+| Subscription ID | `<your-subscription-id>` |
+| Tenant ID | `<your-tenant-id>` |
 | Authentication | Workload Identity Federation (no stored secrets) |
 
 ## 1.1 Workload Identity Federation
@@ -104,8 +104,8 @@ az provider show --namespace Microsoft.Kubernetes --query "registrationState" -o
 
 | Property | Value |
 |----------|-------|
-| Name | `acripcplatform1487` |
-| Login Server | `acripcplatform1487.azurecr.io` |
+| Name | `<your-acr-name>` |
+| Login Server | `<your-acr-name>.azurecr.io` |
 | SKU | Basic |
 | Resource Group | rg-ipc-platform-acr |
 | Admin Enabled | Yes (for PoC; disable in production) |
@@ -114,19 +114,19 @@ az provider show --namespace Microsoft.Kubernetes --query "registrationState" -o
 ```powershell
 az acr create `
   --resource-group "rg-ipc-platform-acr" `
-  --name "acripcplatform1487" `
+  --name "<your-acr-name>" `
   --sku Basic `
   --admin-enabled true
 ```
 
 **Retrieve Admin Password:**
 ```powershell
-az acr credential show --name acripcplatform1487 --query "passwords[0].value" -o tsv
+az acr credential show --name <your-acr-name> --query "passwords[0].value" -o tsv
 ```
 
 **List Images:**
 ```powershell
-az acr repository list --name acripcplatform1487 --output table
+az acr repository list --name <your-acr-name> --output table
 ```
 
 ---
@@ -135,8 +135,8 @@ az acr repository list --name acripcplatform1487 --output table
 
 | Property | Value |
 |----------|-------|
-| Name | `iothub-ipc-platform-5272` |
-| Hostname | `iothub-ipc-platform-5272.azure-devices.net` |
+| Name | `<your-iothub-name>` |
+| Hostname | `<your-iothub-name>.azure-devices.net` |
 | SKU | F1 (Free) |
 | Resource Group | rg-ipc-platform-monitoring |
 | Registered Device | `ipc-factory-01` |
@@ -145,7 +145,7 @@ az acr repository list --name acripcplatform1487 --output table
 ```powershell
 az iot hub create `
   --resource-group "rg-ipc-platform-monitoring" `
-  --name "iothub-ipc-platform-5272" `
+  --name "<your-iothub-name>" `
   --sku F1 `
   --partition-count 2
 ```
@@ -153,7 +153,7 @@ az iot hub create `
 **Register Device:**
 ```powershell
 az iot hub device-identity create `
-  --hub-name "iothub-ipc-platform-5272" `
+  --hub-name "<your-iothub-name>" `
   --device-id "ipc-factory-01" `
   --edge-enabled false
 ```
@@ -161,7 +161,7 @@ az iot hub device-identity create `
 **Retrieve Device Connection String:**
 ```powershell
 az iot hub device-identity connection-string show `
-  --hub-name "iothub-ipc-platform-5272" `
+  --hub-name "<your-iothub-name>" `
   --device-id "ipc-factory-01" `
   --query connectionString -o tsv
 ```
@@ -169,7 +169,7 @@ az iot hub device-identity connection-string show `
 **Monitor Device Telemetry:**
 ```powershell
 # Requires az iot extension
-az iot hub monitor-events --hub-name "iothub-ipc-platform-5272" --device-id "ipc-factory-01"
+az iot hub monitor-events --hub-name "<your-iothub-name>" --device-id "ipc-factory-01"
 ```
 
 ---
@@ -178,8 +178,8 @@ az iot hub monitor-events --hub-name "iothub-ipc-platform-5272" --device-id "ipc
 
 | Property | Value |
 |----------|-------|
-| Name | `law-ipc-platform` |
-| Workspace ID | `6554557e-5b34-42ba-9661-16b64ec9fcc0` |
+| Name | `<your-workspace-name>` |
+| Workspace ID | `<your-workspace-id>` |
 | Resource Group | rg-ipc-platform-monitoring |
 | Retention | 90 days (CMMC requirement) |
 
@@ -187,7 +187,7 @@ az iot hub monitor-events --hub-name "iothub-ipc-platform-5272" --device-id "ipc
 ```powershell
 az monitor log-analytics workspace create `
   --resource-group "rg-ipc-platform-monitoring" `
-  --workspace-name "law-ipc-platform" `
+  --workspace-name "<your-workspace-name>" `
   --location "centralus" `
   --retention-time 90
 ```
@@ -196,14 +196,14 @@ az monitor log-analytics workspace create `
 ```powershell
 az monitor log-analytics workspace get-shared-keys `
   --resource-group "rg-ipc-platform-monitoring" `
-  --workspace-name "law-ipc-platform" `
+  --workspace-name "<your-workspace-name>" `
   --query primarySharedKey -o tsv
 ```
 
 **Query Logs (via Azure CLI):**
 ```powershell
 az monitor log-analytics query `
-  --workspace "6554557e-5b34-42ba-9661-16b64ec9fcc0" `
+  --workspace "<your-workspace-id>" `
   --analytics-query "IPCComplianceLogs_CL | take 10"
 ```
 
@@ -272,7 +272,7 @@ az connectedk8s show `
 
 | Property | Value |
 |----------|-------|
-| Organization URL | `https://dev.azure.com/bnplatformengineering` |
+| Organization URL | `https://dev.azure.com/<your-org>` |
 | Project Name | `IPC-Platform-Engineering` |
 | Repository | `IPC-Platform-Engineering` |
 | Service Connection | `azure-subscription` (Workload Identity Federation) |
@@ -283,12 +283,12 @@ az connectedk8s show `
 
 | Variable | Value | Secret? |
 |----------|-------|---------|
-| azureSubscriptionId | `8ebd8d6d-5584-4d38-8b00-376d1bac50f2` | No |
-| azureTenantId | `d3d4e5b9-2655-4747-9fc4-044385221bcd` | No |
+| azureSubscriptionId | `<your-subscription-id>` | No |
+| azureTenantId | `<your-tenant-id>` | No |
 | location | `centralus` | No |
-| acrName | `acripcplatform1487` | No |
-| iotHubName | `iothub-ipc-platform-5272` | No |
-| logAnalyticsWorkspaceId | `6554557e-5b34-42ba-9661-16b64ec9fcc0` | No |
+| acrName | `<your-acr-name>` | No |
+| iotHubName | `<your-iothub-name>` | No |
+| logAnalyticsWorkspaceId | `<your-workspace-id>` | No |
 | arcClusterName | `aks-edge-ipc-factory-01` | No |
 | arcResourceGroup | `rg-ipc-platform-arc` | No |
 
@@ -299,18 +299,18 @@ az connectedk8s show `
 az extension add --name azure-devops
 
 # Configure defaults
-az devops configure --defaults organization=https://dev.azure.com/bnplatformengineering project=IPC-Platform-Engineering
+az devops configure --defaults organization=https://dev.azure.com/<your-org> project=IPC-Platform-Engineering
 
 # Create variable group
 az pipelines variable-group create `
   --name "ipc-platform-variables" `
   --variables `
-    azureSubscriptionId="8ebd8d6d-5584-4d38-8b00-376d1bac50f2" `
-    azureTenantId="d3d4e5b9-2655-4747-9fc4-044385221bcd" `
+    azureSubscriptionId="<your-subscription-id>" `
+    azureTenantId="<your-tenant-id>" `
     location="centralus" `
-    acrName="acripcplatform1487" `
-    iotHubName="iothub-ipc-platform-5272" `
-    logAnalyticsWorkspaceId="6554557e-5b34-42ba-9661-16b64ec9fcc0" `
+    acrName="<your-acr-name>" `
+    iotHubName="<your-iothub-name>" `
+    logAnalyticsWorkspaceId="<your-workspace-id>" `
     arcClusterName="aks-edge-ipc-factory-01" `
     arcResourceGroup="rg-ipc-platform-arc"
 ```
@@ -335,10 +335,10 @@ IPC (Inside Customer Firewall)
     │    └── management.azure.com
     │
     ├──► Azure IoT Hub (MQTT 8883 or AMQP 5671)
-    │    └── iothub-ipc-platform-5272.azure-devices.net
+    │    └── <your-iothub-name>.azure-devices.net
     │
     ├──► Azure Container Registry (HTTPS 443)
-    │    └── acripcplatform1487.azurecr.io
+    │    └── <your-acr-name>.azurecr.io
     │
     └──► Azure Monitor (HTTPS 443)
          └── *.ods.opinsights.azure.com
@@ -375,8 +375,8 @@ $endpoints = @(
     "mcr.microsoft.com",
     "gbl.his.arc.azure.com",
     "centralus.his.arc.azure.com",
-    "acripcplatform1487.azurecr.io",
-    "iothub-ipc-platform-5272.azure-devices.net"
+    "<your-acr-name>.azurecr.io",
+    "<your-iothub-name>.azure-devices.net"
 )
 
 foreach ($endpoint in $endpoints) {
@@ -422,17 +422,17 @@ foreach ($endpoint in $endpoints) {
 
 ```powershell
 # ACR Admin Password
-az acr credential show --name acripcplatform1487 --query "passwords[0].value" -o tsv
+az acr credential show --name <your-acr-name> --query "passwords[0].value" -o tsv
 
 # Log Analytics Workspace Key
 az monitor log-analytics workspace get-shared-keys `
   --resource-group "rg-ipc-platform-monitoring" `
-  --workspace-name "law-ipc-platform" `
+  --workspace-name "<your-workspace-name>" `
   --query primarySharedKey -o tsv
 
 # IoT Hub Device Connection String
 az iot hub device-identity connection-string show `
-  --hub-name "iothub-ipc-platform-5272" `
+  --hub-name "<your-iothub-name>" `
   --device-id "ipc-factory-01" `
   --query connectionString -o tsv
 

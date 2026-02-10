@@ -287,7 +287,7 @@ spec:
         - name: acr-pull-secret
       containers:
         - name: opcua-gateway
-          image: acripcplatform1487.azurecr.io/ipc/opcua-gateway:v1.0.0
+          image: <your-acr-name>.azurecr.io/ipc/opcua-gateway:v1.0.0
           imagePullPolicy: Always
           securityContext:
             runAsUser: 1000
@@ -351,7 +351,7 @@ resources:
 ```powershell
 # Get the device connection string
 $CONNECTION_STRING = az iot hub device-identity connection-string show `
-  --hub-name "iothub-ipc-platform-5272" `
+  --hub-name "<your-iothub-name>" `
   --device-id "ipc-factory-01" `
   --query connectionString -o tsv
 
@@ -376,13 +376,13 @@ kubectl create secret generic iot-hub-connection `
 | Vision Simulator | PASS/FAIL inspection events | Every 5 sec | Machine Vision |
 | Motion Simulator | 3-axis position via OPC-UA | 10 Hz | Robotics & Motion |
 
-## 3.2 Why These Specific Simulators?
+## 3.2 Simulator Use Cases
 
-Each simulator maps directly to a revenue stream documented on their website:
+These simulators cover distinct technical patterns found in industrial environments:
 
-- **EV Battery**: [IPC Battery Production Tester](https://www.ipc-platform.com/our-work/electric-vehicle-pack-end-of-line-test-with-ipcs-battery-production-tester/)
-- **Vision Inspection**: [IPC Machine Vision Defect Detection](https://www.ipc-platform.com/our-work/machine-vision-system-to-detect-defects/)
-- **Motion/Gantry**: [IPC Three-Axis Gantry Control](https://www.ipc-platform.com/our-work/position-control-of-a-three-axis-gantry-using-an-s7-1511-and-v90-servo-drives/)
+- **EV Battery**: High-frequency, high-cardinality telemetry (96+ channels @ 10Hz).
+- **Vision Inspection**: Event-based data with binary pass/fail outcomes.
+- **Motion/Gantry**: Real-time position control data.
 
 ---
 
@@ -580,7 +580,7 @@ spec:
         - name: acr-pull-secret
       containers:
         - name: opcua-simulator
-          image: acripcplatform1487.azurecr.io/ipc/opcua-simulator:latest
+          image: <your-acr-name>.azurecr.io/ipc/opcua-simulator:latest
           ports:
             - containerPort: 4840
               protocol: TCP
@@ -663,7 +663,7 @@ This demonstrates:
 - Slowly changing state (State of Charge draining)
 
 Business Context: IPC builds EV battery end-of-line test systems.
-This is their high-volume revenue driver.
+This is their high-volume production test system.
 """
 
 import asyncio
@@ -942,7 +942,7 @@ spec:
         - name: acr-pull-secret
       containers:
         - name: ev-battery-simulator
-          image: acripcplatform1487.azurecr.io/dmc/ev-battery-simulator:latest
+          image: <your-acr-name>.azurecr.io/dmc/ev-battery-simulator:latest
           env:
             - name: DEVICE_ID
               value: "ev-battery-lab-01"
@@ -1294,7 +1294,7 @@ spec:
         - name: acr-pull-secret
       containers:
         - name: vision-simulator
-          image: acripcplatform1487.azurecr.io/dmc/vision-simulator:latest
+          image: <your-acr-name>.azurecr.io/dmc/vision-simulator:latest
           env:
             - name: DEVICE_ID
               value: "vision-station-04"
@@ -1624,7 +1624,7 @@ spec:
         - name: acr-pull-secret
       containers:
         - name: motion-simulator
-          image: acripcplatform1487.azurecr.io/dmc/motion-simulator:latest
+          image: <your-acr-name>.azurecr.io/dmc/motion-simulator:latest
           ports:
             - containerPort: 4841
               protocol: TCP
@@ -1849,7 +1849,7 @@ spec:
         - name: acr-pull-secret
       containers:
         - name: motion-gateway
-          image: acripcplatform1487.azurecr.io/dmc/motion-gateway:latest
+          image: <your-acr-name>.azurecr.io/dmc/motion-gateway:latest
           env:
             - name: OPCUA_ENDPOINT
               value: "opc.tcp://motion-simulator.dmc-workloads.svc.cluster.local:4841/freeopcua/server/"
@@ -1878,43 +1878,43 @@ spec:
 
 ## 8.1 Build and Push All Images
 
-On **P50**:
+On **workstation**:
 
 ```powershell
 # Login to ACR
-az acr login --name acripcplatform1487
+az acr login --name <your-acr-name>
 
 # === Production Workload ===
 cd C:\Projects\IPC-Platform-Engineering\docker\opcua-gateway
-docker build -t "acripcplatform1487.azurecr.io/dmc/opcua-gateway:latest" .
-docker push "acripcplatform1487.azurecr.io/dmc/opcua-gateway:latest"
+docker build -t "<your-acr-name>.azurecr.io/dmc/opcua-gateway:latest" .
+docker push "<your-acr-name>.azurecr.io/dmc/opcua-gateway:latest"
 
 # === Simulators ===
 
 # OPC-UA Simulator
 cd ..\opcua-simulator
-docker build -t "acripcplatform1487.azurecr.io/dmc/opcua-simulator:latest" .
-docker push "acripcplatform1487.azurecr.io/dmc/opcua-simulator:latest"
+docker build -t "<your-acr-name>.azurecr.io/dmc/opcua-simulator:latest" .
+docker push "<your-acr-name>.azurecr.io/dmc/opcua-simulator:latest"
 
 # EV Battery Simulator
 cd ..\ev-battery-simulator
-docker build -t "acripcplatform1487.azurecr.io/dmc/ev-battery-simulator:latest" .
-docker push "acripcplatform1487.azurecr.io/dmc/ev-battery-simulator:latest"
+docker build -t "<your-acr-name>.azurecr.io/dmc/ev-battery-simulator:latest" .
+docker push "<your-acr-name>.azurecr.io/dmc/ev-battery-simulator:latest"
 
 # Vision Simulator
 cd ..\vision-simulator
-docker build -t "acripcplatform1487.azurecr.io/dmc/vision-simulator:latest" .
-docker push "acripcplatform1487.azurecr.io/dmc/vision-simulator:latest"
+docker build -t "<your-acr-name>.azurecr.io/dmc/vision-simulator:latest" .
+docker push "<your-acr-name>.azurecr.io/dmc/vision-simulator:latest"
 
 # Motion Simulator
 cd ..\motion-simulator
-docker build -t "acripcplatform1487.azurecr.io/dmc/motion-simulator:latest" .
-docker push "acripcplatform1487.azurecr.io/dmc/motion-simulator:latest"
+docker build -t "<your-acr-name>.azurecr.io/dmc/motion-simulator:latest" .
+docker push "<your-acr-name>.azurecr.io/dmc/motion-simulator:latest"
 
 # Motion Gateway
 cd ..\motion-gateway
-docker build -t "acripcplatform1487.azurecr.io/dmc/motion-gateway:latest" .
-docker push "acripcplatform1487.azurecr.io/dmc/motion-gateway:latest"
+docker build -t "<your-acr-name>.azurecr.io/dmc/motion-gateway:latest" .
+docker push "<your-acr-name>.azurecr.io/dmc/motion-gateway:latest"
 ```
 
 ## 8.2 Deploy via GitOps
@@ -1983,11 +1983,11 @@ kubectl logs -n dmc-workloads -l app=opcua-gateway --tail=10
 ## 9.4 Monitor IoT Hub Messages
 
 ```powershell
-# On P50 - Monitor ALL messages arriving at IoT Hub
-az iot hub monitor-events --hub-name "iothub-ipc-platform-5272" --properties all
+# On workstation - Monitor ALL messages arriving at IoT Hub
+az iot hub monitor-events --hub-name "<your-iothub-name>" --properties all
 
 # Filter by data type
-az iot hub monitor-events --hub-name "iothub-ipc-platform-5272" --properties all | Select-String "ev_battery"
+az iot hub monitor-events --hub-name "<your-iothub-name>" --properties all | Select-String "ev_battery"
 ```
 
 ---
@@ -2032,7 +2032,7 @@ nc -zv opcua-simulator 4840
 
 3. Verify device is registered in IoT Hub:
    ```powershell
-   az iot hub device-identity show --hub-name "iothub-ipc-platform-5272" --device-id "dmc-factory-01"
+   az iot hub device-identity show --hub-name "<your-iothub-name>" --device-id "<device-id>"
    ```
 
 ## 10.4 Image Pull Errors
@@ -2042,7 +2042,7 @@ nc -zv opcua-simulator 4840
 kubectl get secret acr-pull-secret -n dmc-workloads
 
 # Check images exist in ACR
-az acr repository list --name acripcplatform1487 --output table
+az acr repository list --name <your-acr-name> --output table
 ```
 
 ## 10.5 Motion Simulator/Gateway Issues

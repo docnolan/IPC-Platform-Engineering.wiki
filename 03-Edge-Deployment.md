@@ -58,11 +58,11 @@ The edge deployment consists of three layers:
 
 # 2. Development Environment
 
-## 2.1 Host Machine (P50)
+## 2.1 Host Machine (workstation)
 
 | Property | Value |
 |----------|-------|
-| Model | Lenovo ThinkPad P50 |
+| Model | development workstation |
 | CPU | Intel Xeon E3-1505M (4 cores, 8 threads) |
 | Hypervisor | Hyper-V |
 | VM Storage | `E:\Factory-VMs\` |
@@ -82,14 +82,14 @@ The edge deployment consists of three layers:
 ## 2.3 Enable Nested Virtualization
 
 ```powershell
-# On P50 (with VM stopped)
+# On workstation (with VM stopped)
 Set-VMProcessor -VMName "IPC-Factory-01" -ExposeVirtualizationExtensions $true
 ```
 
 ## 2.4 VM Creation (Reference)
 
 ```powershell
-# On P50 - Create the Demo VM
+# On workstation - Create the Demo VM
 $VMName = "IPC-Factory-01"
 $VHDPath = "E:\Factory-VMs\Factory-VMs\$VMName.vhdx"
 
@@ -210,10 +210,10 @@ kubectl get pods -A
 kubectl cluster-info
 ```
 
-## 3.6 Access kubectl from P50
+## 3.6 Access kubectl from workstation
 
 ```powershell
-# Copy kubeconfig from VM to P50
+# Copy kubeconfig from VM to workstation
 $VMKubeConfig = "\\IPC-Factory-01\c$\Users\Administrator\.kube\config"
 $LocalKubeConfig = "$env:USERPROFILE\.kube\config-ipc-factory"
 
@@ -252,13 +252,13 @@ Azure Arc extends Azure management capabilities to resources outside Azure—inc
 ## 4.3 Arc Connection Process
 
 ```powershell
-# On P50 (with Azure CLI logged in and kubeconfig configured)
+# On workstation (with Azure CLI logged in and kubeconfig configured)
 
 # Login to Azure
 az login
 
 # Set subscription
-az account set --subscription "8ebd8d6d-5584-4d38-8b00-376d1bac50f2"
+az account set --subscription "<your-subscription-id>"
 
 # Connect cluster to Arc
 az connectedk8s connect `
@@ -270,7 +270,7 @@ az connectedk8s connect `
 
 ## 4.4 Verification
 
-**From P50 (Azure CLI):**
+**From workstation (Azure CLI):**
 ```powershell
 az connectedk8s show `
   --name "aks-edge-ipc-factory-01" `
@@ -364,13 +364,13 @@ Kubernetes needs credentials to pull images from the private Azure Container Reg
 
 ```powershell
 # Get ACR password first
-$ACR_PASSWORD = az acr credential show --name acripcplatform1487 --query "passwords[0].value" -o tsv
+$ACR_PASSWORD = az acr credential show --name <your-acr-name> --query "passwords[0].value" -o tsv
 
 # On VM - Create the secret
 kubectl create secret docker-registry acr-pull-secret `
   --namespace ipc-workloads `
-  --docker-server=acripcplatform1487.azurecr.io `
-  --docker-username=acripcplatform1487 `
+  --docker-server=<your-acr-name>.azurecr.io `
+  --docker-username=<your-acr-name> `
   --docker-password=$ACR_PASSWORD
 ```
 
@@ -396,7 +396,7 @@ spec:
         - name: acr-pull-secret
       containers:
         - name: my-container
-          image: acripcplatform1487.azurecr.io/my-image:latest
+          image: <your-acr-name>.azurecr.io/my-image:latest
 ```
 
 ---
@@ -433,7 +433,7 @@ Use Arc agent's Managed Identity with AcrPull role assignment:
 ## 7.1 Startup Sequence
 
 ```powershell
-# 1. On P50 - Start the VM
+# 1. On workstation - Start the VM
 Start-VM -Name "IPC-Factory-01"
 
 # 2. Wait 2 minutes for Windows to boot
@@ -456,7 +456,7 @@ Stop-AksEdgeNode -NodeType Linux
 
 # 2. Wait for completion
 
-# 3. On P50 - Stop the VM
+# 3. On workstation - Stop the VM
 Stop-VM -Name "IPC-Factory-01"
 ```
 

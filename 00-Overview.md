@@ -175,7 +175,7 @@ The PoC includes two categories of containerized workloads:
 
 #### Production Workloads (Ship to Customers)
 
-These are the **revenue-generating services** designed for customer deployment:
+These are the **core services** designed for customer deployment:
 
 | Workload | Purpose | Data Flow |
 |----------|---------|-----------|
@@ -277,9 +277,9 @@ C:\Projects\IPC-Platform-Engineering\
 | Resource | Name | Resource Group |
 |----------|------|----------------|
 | Subscription | Azure subscription 1 | — |
-| Container Registry | `acripcplatform1487` | rg-ipc-platform-acr |
-| IoT Hub | `iothub-ipc-platform-5272` | rg-ipc-platform-monitoring |
-| Log Analytics | `law-ipc-platform` | rg-ipc-platform-monitoring |
+| Container Registry | `<your-acr-name>` | rg-ipc-platform-acr |
+| IoT Hub | `<your-iothub-name>` | rg-ipc-platform-monitoring |
+| Log Analytics | `<your-workspace-name>` | rg-ipc-platform-monitoring |
 | Blob Storage | `stipcplatformXXXX` | rg-ipc-platform-monitoring |
 | Arc Cluster | `aks-edge-ipc-factory-01` | rg-ipc-platform-arc |
 

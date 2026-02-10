@@ -4,12 +4,7 @@ This page documents the **Anomaly Detection** and **Test Data Collector** contai
 
 ---
 
-## Business Value
-
-| Workload | Problem Solved | Revenue Opportunity |
-|----------|----------------|---------------------|
-| Anomaly Detection | Customers want predictive maintenance but cloud latency is too slow for real-time response | Edge ML subscription—"AI that runs locally, alerts instantly" |
-| Test Data Collector | Test results trapped on local drives, audit trail fragmented | Per-test-stand subscription for cloud data aggregation and traceability |
+## Overview
 
 Both workloads demonstrate edge computing value: processing happens locally, only alerts and summaries go to the cloud, reducing bandwidth and enabling real-time response.
 
@@ -268,7 +263,7 @@ spec:
     spec:
       containers:
         - name: anomaly-detection
-          image: acripcplatform1487.azurecr.io/ipc/anomaly-detection:latest
+          image: <your-acr-name>.azurecr.io/ipc/anomaly-detection:latest
           env:
             - name: OPCUA_ENDPOINT
               value: "opc.tcp://opcua-simulator.ipc-workloads.svc.cluster.local:4840/freeopcua/server/"
@@ -567,7 +562,7 @@ spec:
     spec:
       containers:
         - name: test-data-collector
-          image: acripcplatform1487.azurecr.io/ipc/test-data-collector:latest
+          image: <your-acr-name>.azurecr.io/ipc/test-data-collector:latest
           env:
             - name: WATCH_DIR
               value: "/data/test-results"
@@ -615,7 +610,7 @@ spec:
 
 # Retrieve connection string
 $connString = az iot hub device-identity connection-string show `
-  --hub-name "iothub-ipc-platform-5272" `
+  --hub-name "<your-iothub-name>" `
   --device-id "ipc-factory-01" `
   --query connectionString -o tsv
 
@@ -647,7 +642,7 @@ kubectl create secret generic blob-storage-credentials `
 ### Build Anomaly Detection
 
 ```powershell
-az acr build --registry acripcplatform1487 `
+az acr build --registry <your-acr-name> `
   --image ipc/anomaly-detection:latest `
   --file docker/anomaly-detection/Dockerfile `
   docker/anomaly-detection/
@@ -656,7 +651,7 @@ az acr build --registry acripcplatform1487 `
 ### Build Test Data Collector
 
 ```powershell
-az acr build --registry acripcplatform1487 `
+az acr build --registry <your-acr-name> `
   --image ipc/test-data-collector:latest `
   --file docker/test-data-collector/Dockerfile `
   docker/test-data-collector/
@@ -766,7 +761,7 @@ View anomaly alerts in Azure Portal:
 
 ```powershell
 # Monitor IoT Hub messages (requires IoT Hub extension)
-az iot hub monitor-events --hub-name "iothub-ipc-platform-5272" --device-id "ipc-factory-01"
+az iot hub monitor-events --hub-name "<your-iothub-name>" --device-id "ipc-factory-01"
 ```
 
 ### KQL Query for Anomaly Summary
@@ -837,12 +832,12 @@ kubectl get secret iot-hub-connection -n dmc-workloads
 ```
 
 **Check connection string format:**
-The connection string should start with `HostName=iothub-ipc-platform-5272.azure-devices.net;DeviceId=...`
+The connection string should start with `HostName=<your-iothub-name>.azure-devices.net;DeviceId=...`
 
 **Test IoT Hub connectivity:**
 ```powershell
 # From container
-kubectl exec -it -n dmc-workloads deploy/anomaly-detection -- curl -I "https://iothub-ipc-platform-5272.azure-devices.net"
+kubectl exec -it -n dmc-workloads deploy/anomaly-detection -- curl -I "https://<your-iothub-name>.azure-devices.net"
 ```
 
 ---
@@ -851,7 +846,7 @@ kubectl exec -it -n dmc-workloads deploy/anomaly-detection -- curl -I "https://i
 
 ### Purpose
 
-Simulates a 96-cell EV battery pack with high-frequency telemetry (2Hz default). Demonstrates IPC's capabilities in electric vehicle battery end-of-line test systems—their high-volume revenue driver.
+Simulates a 96-cell EV battery pack with high-frequency telemetry (2Hz default). Demonstrates IPC's capabilities in electric vehicle battery end-of-line test systems—their high-volume production scenario.
 
 ### Architecture
 

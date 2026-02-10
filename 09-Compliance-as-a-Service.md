@@ -96,7 +96,7 @@ Log Analytics workspace configured with 90-day retention to meet CMMC minimum re
 ```powershell
 az monitor log-analytics workspace create `
   --resource-group "rg-ipc-platform-monitoring" `
-  --workspace-name "law-ipc-platform" `
+  --workspace-name "<your-workspace-name>" `
   --location "centralus" `
   --retention-time 90
 ```
@@ -355,7 +355,7 @@ Create a scheduled query rule to email weekly compliance summaries:
 az monitor scheduled-query create `
   --resource-group "rg-ipc-platform-monitoring" `
   --name "Weekly-Compliance-Summary" `
-  --scopes "/subscriptions/8ebd8d6d-5584-4d38-8b00-376d1bac50f2/resourceGroups/rg-ipc-platform-monitoring/providers/Microsoft.OperationalInsights/workspaces/law-ipc-platform" `
+  --scopes "/subscriptions/<your-subscription-id>/resourceGroups/rg-ipc-platform-monitoring/providers/Microsoft.OperationalInsights/workspaces/<your-workspace-name>" `
   --condition "count > 0" `
   --evaluation-frequency 7d `
   --window-size 7d `

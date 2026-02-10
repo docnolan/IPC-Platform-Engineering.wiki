@@ -68,7 +68,7 @@ GitOps is a methodology where:
 
 ## 2.2 Install Flux Extension
 
-On **P50** (not the VM), run:
+On **workstation** (not the VM), run:
 
 ```powershell
 # Install the Flux extension on your Arc-connected cluster
@@ -123,7 +123,7 @@ kubectl get pods -n flux-system
 | Property | Value |
 |----------|-------|
 | Configuration Name | `ipc-platform-config` |
-| Repository URL | `https://dev.azure.com/bnplatformengineering/IPC-Platform-Engineering/_git/IPC-Platform-Engineering` |
+| Repository URL | `https://dev.azure.com/<your-org>/IPC-Platform-Engineering/_git/IPC-Platform-Engineering` |
 | Branch | `main` |
 | Sync Path | `./kubernetes/workloads` |
 | Sync Interval | 5 minutes |
@@ -141,7 +141,7 @@ az k8s-configuration flux create `
   --cluster-type connectedClusters `
   --namespace "flux-system" `
   --scope cluster `
-  --url "https://dev.azure.com/bnplatformengineering/IPC-Platform-Engineering/_git/IPC-Platform-Engineering" `
+  --url "https://dev.azure.com/<your-org>/IPC-Platform-Engineering/_git/IPC-Platform-Engineering" `
   --branch "main" `
   --kustomization name=workloads path=./kubernetes/workloads prune=true sync_interval=5m
 ```
@@ -169,7 +169,7 @@ Flux needs read access to your private repo.
 2. Click **+ New Token**
 3. Configure:
    - **Name:** `flux-gitops-readonly`
-   - **Organization:** `bnplatformengineering`
+   - **Organization:** `<your-org>`
    - **Expiration:** 90 days (or custom)
    - **Scopes:** Custom defined → **Code: Read**
 4. Click **Create** and **copy the token immediately**
@@ -183,7 +183,7 @@ az k8s-configuration flux update `
   --cluster-name "aks-edge-ipc-factory-01" `
   --resource-group "rg-ipc-platform-arc" `
   --cluster-type connectedClusters `
-  --https-user "bnplatformengineering" `
+  --https-user "<your-org>" `
   --https-key "YOUR_PAT_TOKEN_HERE"
 ```
 
@@ -573,10 +573,10 @@ az k8s-configuration flux create `
   --cluster-type connectedClusters `
   --namespace "flux-system" `
   --scope cluster `
-  --url "https://dev.azure.com/bnplatformengineering/IPC-Platform-Engineering/_git/IPC-Platform-Engineering" `
+  --url "https://dev.azure.com/<your-org>/IPC-Platform-Engineering/_git/IPC-Platform-Engineering" `
   --branch "main" `
   --kustomization name=workloads path=./kubernetes/workloads prune=true sync_interval=5m `
-  --https-user "bnplatformengineering" `
+  --https-user "<your-org>" `
   --https-key "YOUR_PAT_TOKEN"
 ```
 
@@ -640,7 +640,7 @@ metadata:
   name: health-monitor
   namespace: flux-system
 spec:
-  image: acripcplatform1487.azurecr.io/ipc/health-monitor
+  image: <your-acr-name>.azurecr.io/ipc/health-monitor
   interval: 1m
   secretRef:
     name: acr-credentials
@@ -670,7 +670,7 @@ For image automation to work, deployments must include special comments:
 spec:
   containers:
     - name: health-monitor
-      image: acripcplatform1487.azurecr.io/ipc/health-monitor:v1.0.7 # {"$imagepolicy": "flux-system:health-monitor"}
+      image: <your-acr-name>.azurecr.io/ipc/health-monitor:v1.0.7 # {"$imagepolicy": "flux-system:health-monitor"}
 ```
 
 The comment tells Flux which ImagePolicy controls this image tag.
@@ -718,12 +718,12 @@ All workloads require specific Kubernetes secrets. This table provides a complet
 
 ```powershell
 # Get ACR credentials
-$acrPassword = az acr credential show --name acripcplatform1487 --query "passwords[0].value" -o tsv
+$acrPassword = az acr credential show --name <your-acr-name> --query "passwords[0].value" -o tsv
 
 kubectl create secret docker-registry acr-pull-secret `
   --namespace ipc-workloads `
-  --docker-server=acripcplatform1487.azurecr.io `
-  --docker-username=acripcplatform1487 `
+  --docker-server=<your-acr-name>.azurecr.io `
+  --docker-username=<your-acr-name> `
   --docker-password=$acrPassword
 ```
 

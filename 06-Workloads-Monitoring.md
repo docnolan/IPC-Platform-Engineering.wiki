@@ -4,12 +4,7 @@ This page documents the **Health Monitor** and **Log Forwarder** containerized w
 
 ---
 
-## Business Value
-
-| Workload | Problem Solved | Revenue Opportunity |
-|----------|----------------|---------------------|
-| Health Monitor | IPC only learns about panel problems when customers call angry | Proactive support subscription—"We know about problems before you do" |
-| Log Forwarder | CMMC/NIST audits require manual evidence gathering taking days | Continuous compliance with audit-ready reporting on demand |
+## Overview
 
 Both workloads send data to Azure Log Analytics, enabling centralized monitoring across all deployed IPCs from a single dashboard.
 
@@ -272,7 +267,7 @@ spec:
     spec:
       containers:
         - name: health-monitor
-          image: acripcplatform1487.azurecr.io/ipc/health-monitor:latest
+          image: <your-acr-name>.azurecr.io/ipc/health-monitor:latest
           env:
             - name: CUSTOMER_ID
               value: "dmc-demo"
@@ -502,7 +497,7 @@ spec:
     spec:
       containers:
         - name: log-forwarder
-          image: acripcplatform1487.azurecr.io/ipc/log-forwarder:latest
+          image: <your-acr-name>.azurecr.io/ipc/log-forwarder:latest
           env:
             - name: CUSTOMER_ID
               value: "dmc-demo"
@@ -545,13 +540,13 @@ Both workloads require the `azure-monitor-credentials` secret containing Log Ana
 # Retrieve workspace key
 $workspaceKey = az monitor log-analytics workspace get-shared-keys `
   --resource-group "rg-ipc-platform-monitoring" `
-  --workspace-name "law-ipc-platform" `
+  --workspace-name "<your-workspace-name>" `
   --query primarySharedKey -o tsv
 
 # Create secret
 kubectl create secret generic azure-monitor-credentials `
   --namespace ipc-workloads `
-  --from-literal=workspaceId="6554557e-5b34-42ba-9661-16b64ec9fcc0" `
+  --from-literal=workspaceId="<your-workspace-id>" `
   --from-literal=workspaceKey="$workspaceKey"
 ```
 
@@ -569,7 +564,7 @@ kubectl get secret azure-monitor-credentials -n ipc-workloads -o yaml
 
 ```powershell
 # From development machine
-az acr build --registry acripcplatform1487 `
+az acr build --registry <your-acr-name> `
   --image ipc/health-monitor:latest `
   --file docker/health-monitor/Dockerfile `
   docker/health-monitor/
@@ -578,7 +573,7 @@ az acr build --registry acripcplatform1487 `
 ### Build Log Forwarder
 
 ```powershell
-az acr build --registry acripcplatform1487 `
+az acr build --registry <your-acr-name> `
   --image ipc/log-forwarder:latest `
   --file docker/log-forwarder/Dockerfile `
   docker/log-forwarder/
@@ -706,7 +701,7 @@ kubectl get secret azure-monitor-credentials -n ipc-workloads -o jsonpath='{.dat
 **Check connectivity:**
 ```powershell
 # From within container
-kubectl exec -it -n ipc-workloads deploy/health-monitor -- curl -I "https://6554557e-5b34-42ba-9661-16b64ec9fcc0.ods.opinsights.azure.com"
+kubectl exec -it -n ipc-workloads deploy/health-monitor -- curl -I "https://<your-workspace-id>.ods.opinsights.azure.com"
 ```
 
 **Verify Log-Type:**
@@ -723,12 +718,12 @@ kubectl get secret acr-pull-secret -n ipc-workloads
 
 **Recreate if missing:**
 ```powershell
-$acrPassword = az acr credential show --name acripcplatform1487 --query "passwords[0].value" -o tsv
+$acrPassword = az acr credential show --name <your-acr-name> --query "passwords[0].value" -o tsv
 
 kubectl create secret docker-registry acr-pull-secret `
   --namespace ipc-workloads `
-  --docker-server=acripcplatform1487.azurecr.io `
-  --docker-username=acripcplatform1487 `
+  --docker-server=<your-acr-name>.azurecr.io `
+  --docker-username=<your-acr-name> `
   --docker-password=$acrPassword
 ```
 

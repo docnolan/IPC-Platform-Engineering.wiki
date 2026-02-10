@@ -237,7 +237,7 @@ stages:
                 # In production, this would trigger an Azure Packer build
                 # For PoC, we document the process and validate syntax only
                 Write-Host "##[warning]Production build would execute here"
-                Write-Host "For PoC: Run 'packer build' manually on P50"
+                Write-Host "For PoC: Run 'packer build' manually on workstation"
 
           - task: PublishBuildArtifacts@1
             displayName: 'Publish Build Log'
@@ -265,7 +265,7 @@ The pipelines rely on two variable groups:
 
 | Variable | Value |
 |----------|-------|
-| `acrName` | `acripcplatform1487` |
+| `acrName` | `<your-acr-name>` |
 
 ### 2. `Security-Keys` (Restricted)
 
@@ -425,7 +425,7 @@ After successful builds, verify images in ACR:
 
 ```powershell
 # List all IPC images
-az acr repository list --name acripcplatform1487 --output table
+az acr repository list --name <your-acr-name> --output table
 
 # Expected output (10 images):
 # ipc/opcua-gateway
@@ -440,7 +440,7 @@ az acr repository list --name acripcplatform1487 --output table
 # ipc/motion-gateway
 
 # Check tags for a specific image
-az acr repository show-tags --name acripcplatform1487 --repository ipc/ev-battery-simulator --output table
+az acr repository show-tags --name <your-acr-name> --repository ipc/ev-battery-simulator --output table
 ```
 
 ---
@@ -462,7 +462,7 @@ az acr repository show-tags --name acripcplatform1487 --repository ipc/ev-batter
 
 **Fix:**
 1. Verify service connection has Contributor role on ACR
-2. Check: `az role assignment list --scope /subscriptions/.../resourceGroups/rg-ipc-platform-acr/providers/Microsoft.ContainerRegistry/registries/acripcplatform1487`
+2. Check: `az role assignment list --scope /subscriptions/.../resourceGroups/rg-ipc-platform-acr/providers/Microsoft.ContainerRegistry/registries/<your-acr-name>`
 
 ### Build Not Triggered
 

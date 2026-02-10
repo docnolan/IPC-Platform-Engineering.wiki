@@ -8,13 +8,13 @@ A single-page reference for the most commonly needed resources, commands, and pr
 
 | Resource | Name / Value |
 |----------|--------------|
-| Subscription ID | `8ebd8d6d-5584-4d38-8b00-376d1bac50f2` |
-| Tenant ID | `d3d4e5b9-2655-4747-9fc4-044385221bcd` |
-| ACR | `acripcplatform1487` |
-| ACR Login Server | `acripcplatform1487.azurecr.io` |
-| IoT Hub | `iothub-ipc-platform-5272` |
-| Log Analytics Workspace | `law-ipc-platform` |
-| Log Analytics Workspace ID | `6554557e-5b34-42ba-9661-16b64ec9fcc0` |
+| Subscription ID | `<your-subscription-id>` |
+| Tenant ID | `<your-tenant-id>` |
+| ACR | `<your-acr-name>` |
+| ACR Login Server | `<your-acr-name>.azurecr.io` |
+| IoT Hub | `<your-iothub-name>` |
+| Log Analytics Workspace | `<your-workspace-name>` |
+| Log Analytics Workspace ID | `<your-workspace-id>` |
 | Arc Cluster | `aks-edge-ipc-factory-01` |
 | Arc Resource Group | `rg-ipc-platform-arc` |
 | Storage Account | `stipcplatformXXXX` |
@@ -32,7 +32,7 @@ A single-page reference for the most commonly needed resources, commands, and pr
 
 ---
 
-## Local Paths (P50)
+## Local Paths (workstation)
 
 | Item | Path |
 |------|------|
@@ -49,9 +49,9 @@ A single-page reference for the most commonly needed resources, commands, and pr
 | Resource | URL |
 |----------|-----|
 | Azure Portal | https://portal.azure.com |
-| Azure DevOps | https://dev.azure.com/bnplatformengineering/IPC-Platform-Engineering |
-| ACR Portal | https://portal.azure.com/#@/resource/subscriptions/8ebd8d6d-5584-4d38-8b00-376d1bac50f2/resourceGroups/rg-ipc-platform-acr/providers/Microsoft.ContainerRegistry/registries/acripcplatform1487 |
-| Arc Cluster | https://portal.azure.com/#@/resource/subscriptions/8ebd8d6d-5584-4d38-8b00-376d1bac50f2/resourceGroups/rg-ipc-platform-arc/providers/Microsoft.Kubernetes/connectedClusters/aks-edge-ipc-factory-01 |
+| Azure DevOps | https://dev.azure.com/<your-org>/IPC-Platform-Engineering |
+| ACR Portal | https://portal.azure.com/#@/resource/subscriptions/<your-subscription-id>/resourceGroups/rg-ipc-platform-acr/providers/Microsoft.ContainerRegistry/registries/<your-acr-name> |
+| Arc Cluster | https://portal.azure.com/#@/resource/subscriptions/<your-subscription-id>/resourceGroups/rg-ipc-platform-arc/providers/Microsoft.Kubernetes/connectedClusters/aks-edge-ipc-factory-01 |
 
 ---
 
@@ -119,7 +119,7 @@ kubectl logs -n flux-system deployment/kustomize-controller
 
 ```powershell
 # Build container image
-az acr build --registry acripcplatform1487 `
+az acr build --registry <your-acr-name> `
   --image ipc/<workload>:latest `
   --file docker/<workload>/Dockerfile `
   docker/<workload>/
@@ -132,17 +132,17 @@ az connectedk8s show `
 
 # Monitor IoT Hub messages (all)
 az iot hub monitor-events `
-  --hub-name "iothub-ipc-platform-5272" `
+  --hub-name "<your-iothub-name>" `
   --properties all
 
 # Monitor IoT Hub messages (specific device)
 az iot hub monitor-events `
-  --hub-name "iothub-ipc-platform-5272" `
+  --hub-name "<your-iothub-name>" `
   --device-id "ipc-factory-01"
 
 # List ACR images
-az acr repository list --name acripcplatform1487 --output table
-az acr repository show-tags --name acripcplatform1487 --repository ipc/<workload>
+az acr repository list --name <your-acr-name> --output table
+az acr repository show-tags --name <your-acr-name> --repository ipc/<workload>
 ```
 
 ---
@@ -194,16 +194,16 @@ packer build ipc-golden.pkr.hcl
 # Log Analytics Workspace Key
 az monitor log-analytics workspace get-shared-keys `
   --resource-group rg-ipc-platform-monitoring `
-  --workspace-name law-ipc-platform `
+  --workspace-name <your-workspace-name> `
   --query primarySharedKey -o tsv
 
 # ACR Admin Password
-az acr credential show --name acripcplatform1487 `
+az acr credential show --name <your-acr-name> `
   --query "passwords[0].value" -o tsv
 
 # IoT Hub Device Connection String
 az iot hub device-identity connection-string show `
-  --hub-name iothub-ipc-platform-5272 `
+  --hub-name <your-iothub-name> `
   --device-id ipc-factory-01 `
   --query connectionString -o tsv
 
@@ -219,7 +219,7 @@ az storage account show-connection-string `
 ## Startup Sequence
 
 ```powershell
-# 1. On P50 - Start the VM
+# 1. On workstation - Start the VM
 Start-VM -Name "IPC-Factory-01"
 
 # 2. Wait 2 minutes for Windows to boot
@@ -246,7 +246,7 @@ Stop-AksEdgeNode -NodeType Linux
 
 # 2. Wait for completion
 
-# 3. On P50 - Stop the VM
+# 3. On workstation - Stop the VM
 Stop-VM -Name "IPC-Factory-01"
 ```
 
@@ -408,7 +408,7 @@ kubectl get secret iot-hub-connection -n ipc-workloads
 kubectl rollout restart deployment/ev-battery-simulator -n ipc-workloads
 
 # Check IoT Hub is receiving messages
-az iot hub monitor-events --hub-name "iothub-ipc-platform-5272" --properties all
+az iot hub monitor-events --hub-name "<your-iothub-name>" --properties all
 ```
 
 ---
@@ -429,7 +429,7 @@ All scripts are in `scripts/` and use PowerShell convention (`Verb-Noun.ps1`).
 .\scripts\Bootstrap-Secrets.ps1
 
 # Specify ACR name explicitly
-.\scripts\Bootstrap-Secrets.ps1 -AcrName "acripcplatform1487"
+.\scripts\Bootstrap-Secrets.ps1 -AcrName "<your-acr-name>"
 
 # Force overwrite existing secrets
 .\scripts\Bootstrap-Secrets.ps1 -Force
@@ -438,7 +438,7 @@ All scripts are in `scripts/` and use PowerShell convention (`Verb-Noun.ps1`).
 **Parameters:**
 | Parameter | Required | Description |
 |-----------|----------|-------------|
-| `-AcrName` | No | Azure Container Registry name (default: acripcplatform1487) |
+| `-AcrName` | No | Azure Container Registry name (default: <your-acr-name>) |
 | `-Force` | No | Overwrite existing secrets |
 
 **Prerequisites:**
