@@ -40,21 +40,7 @@ IPC's customers generate diverse industrial data patterns:
 
 The simulators prove the platform handles **all** of these patterns—not just generic OPC-UA tags. In production, these simulators are replaced by actual equipment.
 
-## 1.2 Business Value
 
-**Problem:** Customers want PLC data in the cloud but:
-- Don't want to modify PLC programs
-- Don't have cloud expertise
-- Need a turnkey solution
-
-**Solution:** A containerized OPC-UA client that:
-- Connects to KEPServerEX, RSLinx, or native PLC OPC-UA servers
-- Subscribes to configured tags
-- Publishes to Azure IoT Hub
-
-**Revenue opportunity:** Monthly subscription for cloud connectivity service.
-
----
 
 # 2. Production Workload: OPC-UA Gateway
 

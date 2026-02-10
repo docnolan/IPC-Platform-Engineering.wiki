@@ -5,7 +5,7 @@
 **Last Updated:** January 27, 2026  
 **Author:** Platform Engineering Team  
 **Target Audience:** Engineering Leadership, Management  
-**Classification:** Pre-Sales Technical Demonstration  
+**Classification:** Technical Reference  
 **Build Timeline:** 30 Days
 
 ---
@@ -13,11 +13,10 @@
 # Table of Contents
 
 1. [Executive Summary](#1-executive-summary)
-2. [Business Value Proposition](#2-business-value-proposition)
-3. [The Three Pillars](#3-the-three-pillars)
-4. [Architecture Overview](#4-architecture-overview)
-5. [Repository Structure](#5-repository-structure)
-6. [Key Azure Resources](#6-key-azure-resources)
+2. [The Three Pillars](#2-the-three-pillars)
+3. [Architecture Overview](#3-architecture-overview)
+4. [Repository Structure](#4-repository-structure)
+5. [Key Azure Resources](#5-key-azure-resources)
 
 ---
 
@@ -27,138 +26,26 @@
 
 This proof of concept demonstrates a **Platform Engineering approach to Industrial PC lifecycle management**. The solution transforms how IPCs are built, deployed, monitored, and maintained throughout their operational life inside control panels and test stands.
 
-**Core Capabilities:**
 
-| Capability | Traditional Approach | Platform Engineering Approach |
-|------------|---------------------|------------------------------|
-| IPC Provisioning | Manual Windows install, 4-8 hours per unit | Automated golden image deployment, <30 minutes |
-| Security Hardening | Manual checklist, inconsistent | CIS Benchmark automated, 100% consistent |
-| Compliance | Point-in-time audits, manual evidence | Continuous compliance, automated reporting |
-| Software Updates | Truck roll or remote desktop | GitOps push from Azure DevOps |
-| Monitoring | Reactive (customer calls) | Proactive (Operation Center sees issues first) |
-| Data Collection | Custom per-project | Standardized containerized collectors |
 
 ## 1.2 The Five Production Workloads
 
-Beyond the core IPC platform, this PoC demonstrates five containerized workloads that create recurring revenue opportunities. These are **production-ready services** designed to ship with customer panels:
-
-1. **OPC-UA to Cloud Gateway** - Connect any PLC to any cloud without modifying automation code
-2. **Test Stand Data Collector** - Automatically upload test results with full traceability
-3. **Panel Health Monitoring** - Proactive alerting before customers experience problems
 4. **Compliance Audit Log Forwarder** - CMMC/NIST-ready audit trail to Azure
 5. **Edge Anomaly Detection** - Local ML inference for predictive maintenance
 
 > **Note:** The PoC also includes five **simulators** that generate realistic industrial data for demonstration purposes. These simulators are placeholders for actual production equipment (PLCs, test systems, vision systems) and are not intended for customer deployment. See [Section 5.3](#53-component-descriptions) for details.
 
-## 1.3 Key Metrics
 
-| Metric | Value |
-|--------|-------|
-| NIST 800-171 Controls Addressed | 72% (technical controls) |
-| CMMC Level 2 Practices Covered | 68% (technical practices) |
-| Image Build Time | ~45 minutes (automated) |
-| Deployment to Arc-Connected | <10 minutes |
-| Zero Stored Secrets | Workload Identity Federation |
 
-## 1.4 The Business Problem
 
-The organization generates revenue primarily through project-based control panel and test stand fabrication. Once equipment ships, the revenue relationship ends until the next project. This creates several challenges:
-
-| Challenge | Impact |
-|-----------|--------|
-| **Revenue stops at the loading dock** | No recurring income from deployed equipment |
-| **Reactive support model** | IPC learns about problems when customers call angry |
-| **Compliance is manual** | Days of evidence gathering for each CMMC/NIST audit |
-| **Inconsistent provisioning** | 4-8 hours per IPC, tribal knowledge required |
-| **No competitive moat** | Competitors offering "smart" connected solutions |
-
-## 1.5 The Platform Engineering Solution
-
-**Every IPC we ship becomes a managed, monitored, compliant edge platform—connected to Azure from day one.**
-
-This transforms the business model:
-
-| Before | After |
-|--------|-------|
-| One-time panel sale | Panel sale + monthly platform subscription |
-| Reactive support calls | Proactive monitoring (Operation Center sees issues first) |
-| Manual compliance audits | Continuous compliance with on-demand reporting |
-| 4-8 hour manual provisioning | 30-minute automated deployment |
-| No post-sale visibility | Full telemetry and health dashboards |
 
 ---
 
-# 2. Business Value Proposition
-
-## 2.1 Problem Statement
-
-We build world-class control panels and test stands. But after equipment ships, several challenges emerge:
-
-**Challenge 1: Visibility Ends at the Loading Dock**
-- No insight into deployed panel health
-- Problems discovered when customers call upset
-- No usage data for product improvement
-
-**Challenge 2: Compliance is a Manual Burden**
-- Defense and pharmaceutical customers require CMMC/NIST compliance
-- Manual documentation for every audit
-- Inconsistent hardening across projects
-
-**Challenge 3: No Recurring Revenue**
-- Panels are a one-time sale
-- Support is reactive and costly
-- Competitors offering "smart" alternatives
-
-**Challenge 4: Provisioning is Slow and Error-Prone**
-- Each IPC configured manually
-- Tribal knowledge required
-- Inconsistent configurations cause field issues
-
-## 2.2 The Solution
-
-**Every IPC we ship becomes a managed, monitored, compliant edge platform—connected to Azure from day one.**
-
-```
-┌────────────────────────────────────────────────────────────────────────────────┐
-│                         IPC PLATFORM ENGINEERING                               │
-├────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                │
-│   ┌──────────────┐    ┌──────────────┐    ┌──────────────┐                    │
-│   │   BEFORE     │    │    DURING    │    │    AFTER     │                    │
-│   │              │    │              │    │              │                    │
-│   │ Golden Image │───►│  Deployment  │───►│  Operations  │                    │
-│   │   Pipeline   │    │   via Arc    │    │  & Monitoring│                    │
-│   │              │    │              │    │              │                    │
-│   │ • Packer     │    │ • Arc-enabled│    │ • GitOps     │                    │
-│   │ • CIS Harden │    │ • Zero-touch │    │ • Dashboards │                    │
-│   │ • Compliance │    │ • Consistent │    │ • Alerts     │                    │
-│   └──────────────┘    └──────────────┘    └──────────────┘                    │
-│                                                                                │
-└────────────────────────────────────────────────────────────────────────────────┘
-```
-
-## 2.3 Revenue Model Opportunities
-
-| Offering | Revenue Type | Description |
-|----------|--------------|-------------|
-| Hardened IPC Platform | One-time | Included in panel price, faster delivery |
-| Cloud Connectivity | Monthly subscription | Remote monitoring, OTA updates |
-| Compliance Reporting | Annual subscription | Audit-ready documentation on demand |
-| Proactive Support | Monthly subscription | We monitor before customers call |
-| Data Analytics | Per-project | Test result dashboards, trend analysis |
-
-
-| Engineering Culture ("Make Things Happen") | Aligns with building the PoC independently |
-| Microsoft Partnership | Our Gold status makes the Azure-based PoC a low-friction adoption |
-| Industrial PC Market ($17B) | Confirms the Total Addressable Market is massive |
-
----
-
-# 3. The Three Pillars
+# 2. The Three Pillars
 
 This PoC demonstrates three strategic capabilities that form the platform foundation:
 
-## 4.1 Pillar 1: Automated Provisioning
+## 2.1 Pillar 1: Automated Provisioning
 
 **Problem:** Each IPC is manually configured, taking 4-8 hours with inconsistent results.
 
@@ -175,7 +62,7 @@ This PoC demonstrates three strategic capabilities that form the platform founda
 
 ---
 
-## 4.2 Pillar 2: Compliance as a Service
+## 2.2 Pillar 2: Compliance as a Service
 
 **Problem:** Defense and pharmaceutical customers require CMMC/NIST 800-171 compliance. Evidence gathering takes days per audit.
 
@@ -192,7 +79,7 @@ This PoC demonstrates three strategic capabilities that form the platform founda
 
 ---
 
-## 4.3 Pillar 3: Zero-Touch Updates
+## 2.3 Pillar 3: Zero-Touch Updates
 
 **Problem:** Updating software on deployed panels requires truck rolls or risky remote desktop sessions.
 
@@ -209,9 +96,9 @@ This PoC demonstrates three strategic capabilities that form the platform founda
 
 ---
 
-# 5. Architecture Overview
+# 3. Architecture Overview
 
-## 5.1 High-Level Architecture
+## 3.1 High-Level Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────┐
@@ -253,14 +140,14 @@ This PoC demonstrates three strategic capabilities that form the platform founda
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## 5.2 Key Architectural Decisions
+## 3.2 Key Architectural Decisions
 
 1. **All connections are outbound** - No firewall rules required at customer sites
 2. **Workload Identity Federation** - Zero stored secrets in the platform
 3. **GitOps deployment** - Git is the source of truth for all configuration
 4. **Containerized workloads** - Traditional apps (HMI, OPC servers) run natively; value-add services run in K8s
 
-## 5.3 Component Descriptions
+## 3.3 Component Descriptions
 
 ### Azure Components
 
@@ -312,7 +199,7 @@ These workloads **generate realistic industrial data** to demonstrate platform c
 
 > **Why multiple simulators?** Our customers generate diverse data patterns. Battery testers produce thousands of metrics per second. Vision systems produce discrete events. Motion systems require correlated real-time state. The simulators prove the platform handles **all** of these patterns—not just generic OPC-UA.
 
-## 5.4 Network Architecture
+## 3.4 Network Architecture
 
 **Critical Design Principle: All connections are OUTBOUND from the IPC.**
 
@@ -337,7 +224,7 @@ IPC (Inside Customer Firewall)
          └── *.ods.opinsights.azure.com
 ```
 
-## 5.5 Security Architecture
+## 3.5 Security Architecture
 
 | Layer | Control | NIST 800-171 Mapping |
 |-------|---------|---------------------|
@@ -354,7 +241,7 @@ IPC (Inside Customer Firewall)
 
 ---
 
-# 8. Repository Structure
+# 4. Repository Structure
 
 All implementation code lives in the Azure DevOps repository, cloned locally to:
 
@@ -385,7 +272,7 @@ C:\Projects\IPC-Platform-Engineering\
 
 ---
 
-# 9. Key Azure Resources
+# 5. Key Azure Resources
 
 | Resource | Name | Resource Group |
 |----------|------|----------------|

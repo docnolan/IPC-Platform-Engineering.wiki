@@ -5,9 +5,9 @@
 
 ## 1. Overview
 
-This document defines the "Nuke and Pave" procedure for the IPC Edge Platform. This process serves two critical strategic functions:
+This document defines the "Nuke and Pave" procedure for the IPC Edge Platform. This process serves two critical functions:
 1.  **Disaster Recovery (DR)**: The ability to completely restore the environment from a "scorched earth" state.
-2.  **Product Template**: The ability to spin up *new* customer environments ("Zero to Platform") in <1 business day using this repository as a template.
+2.  **Environment Templating**: The ability to spin up *new* environments using this repository as a template.
 
 ### 1.1 Timing Goals
 

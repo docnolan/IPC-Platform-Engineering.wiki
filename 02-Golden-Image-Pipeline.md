@@ -1281,9 +1281,9 @@ Start-VM -Name $VMName
 
 ---
 
-# 10. Demo Talking Points
+# 10. Key Technical Benefits
 
-When presenting Automated Provisioning (Pillar 1):
+When considering Automated Provisioning (Pillar 1):
 
 - "Every IPC starts from this golden image—identical, every time"
 - "Security hardening is baked in at build time, not bolted on after"
